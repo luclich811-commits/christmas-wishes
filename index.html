@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8f302e" />
+  <meta name="description" content="Một món quà Giáng Sinh nhỏ với 9 trang thư dành tặng những người đặc biệt." />
+  <title>Christmas Wishes — Những lời chúc mùa đông</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="topline"><span>✦ MERRY CHRISTMAS ✦</span><span class="year">A LITTLE GIFT FOR YOU</span></div>
+
+  <main class="scene">
+    <div class="intro">
+      <p class="eyebrow">A SEASON OF LOVE & LIGHT</p>
+      <h1>Merry <em>Christmas</em></h1>
+      <p class="intro-copy">Một chút phép màu, một chút ấm áp<br>và những lời chúc được gửi bằng cả tấm lòng.</p>
+      <div class="sparkle-line">✧ ─────── ❄ ─────── ✧</div>
+    </div>
+
+    <section class="tree-stage" aria-label="Cây thông Giáng Sinh">
+      <div class="hanging h1">🎄</div><div class="hanging h2">🧦</div><div class="hanging h3">❄️</div>
+      <div class="hanging h4">🎁</div><div class="hanging h5">🔔</div><div class="hanging h6">⛄</div>
+      <div class="tree-star">★</div>
+      <div class="tree" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="tree-trunk"></div>
+      <div class="bauble b1"></div><div class="bauble b2"></div><div class="bauble b3"></div><div class="bauble b4"></div><div class="bauble b5"></div>
+      <div class="tree-garland">✦ · ˚ · ✧ · ˚ · ✦ · ˚ · ✧</div>
+      <div class="gift gift-one">🎁</div><div class="gift gift-two">🎀</div>
+      <button class="open-letter" id="openLetter"><span class="envelope">✉</span><span>CHẠM VÀO ĐÂY</span><small>Mở bức thư Giáng Sinh</small></button>
+    </section>
+
+    <div class="bottom-note">Made with warmth <span>♥</span> for our little group</div>
+  </main>
+
+  <div class="letter-overlay" id="letterOverlay" aria-hidden="true">
+    <div class="letter-shell">
+      <button class="close-letter" id="closeLetter" aria-label="Đóng bức thư">×</button>
+      <div class="book-heading"><span>✦ CHRISTMAS LETTER ✦</span><span id="pageCount">01 / 09</span></div>
+      <div class="book" id="book">
+        <div class="book-spine"></div>
+        <article class="paper page-left">
+          <div class="paper-decoration">❄</div>
+          <div class="page-kicker">A LITTLE WISH FOR</div>
+          <h2 id="recipient">Lịch</h2>
+          <div class="divider-star">✦ ❄ ✦</div>
+          <p class="wish" id="wishText"></p>
+          <div class="signature">Merry Christmas <span>♥</span></div>
+          <div class="page-number" id="printedPage">01</div>
+        </article>
+        <article class="paper page-right" aria-hidden="true">
+          <div class="right-decoration">✧</div>
+          <p class="right-note">May your days<br>be merry & bright</p>
+          <div class="right-tree">🎄</div>
+          <div class="right-stars">✦　·　❄　·　✦</div>
+        </article>
+        <div class="flip-page" id="flipPage" aria-hidden="true">
+          <div class="flip-front"><span class="flip-flower">❄</span><span class="flip-small">A WISH FOR YOU</span><span class="flip-big" id="flipName">Diệp</span><span class="flip-bottom">✦ MERRY CHRISTMAS ✦</span></div>
+          <div class="flip-back"><span>❄</span></div>
+        </div>
+      </div>
+      <div class="book-controls">
+        <button class="page-btn" id="prevPage" disabled>‹ <span>Trang trước</span></button>
+        <div class="dots" id="pageDots" aria-label="Chọn trang"></div>
+        <button class="page-btn next" id="nextPage"><span>Trang tiếp</span> ›</button>
+      </div>
+      <p class="book-hint">Bạn có thể lật từng trang hoặc chọn chấm tròn bên dưới.</p>
+    </div>
+  </div>
+
+  <div class="qr-panel" id="qrPanel" aria-hidden="true">
+    <div class="qr-card"><button class="qr-close" id="closeQr">×</button><p class="eyebrow">SHARE THE MAGIC</p><h2>Gửi món quà này</h2><div id="qrcode"></div><p>Quét mã QR để mở thiệp Giáng Sinh trên điện thoại.</p><button id="copyLink" class="copy-link">Sao chép đường dẫn</button><small id="qrStatus"></small></div>
+  </div>
+  <button class="share-fab" id="shareButton" title="Mã QR chia sẻ">▦</button>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
